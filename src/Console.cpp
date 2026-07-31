@@ -1,15 +1,32 @@
 #include <iostream>
 #include "Console.hpp"
 
+void execute(Command& cmd,WorldState& world) {
+    if (cmd.cmdWords[0] == "SPAWN") {
+        if (world.playerid.find(std::stoi(cmd.cmdWords[2])) !=  world.playerid.end()){
+            std::cout << "ERROR:   ID IS NOT UNIQUE";
+            return;
+        } 
+        Player p(std::stoi(cmd.cmdWords[2]),cmd.cmdWords[3],cmd.cmdWords[4]);
+        world.players.push_back(p);
+        world.playerid.insert(std::stoi(cmd.cmdWords[2]));
+        std::cout << "Spawned.\n";
+    } else {
+        for (const Player p: world.players) {
+            std::cout << "[" << p.id <<"] " << p.username << " <" << p.email << ">\n";
+        }
+        std::cout << world.players.size() << " entities.\n";
+    }
+}
 
 void Console::App(){
     std::string exitcmd = ".quit";
-    InputBuffer inp;
     while(1) {
         std::cout << "ironhold> ";
         std::string cmd;
         std::getline(std::cin,cmd);
         inp.setCmd(cmd);
+
         if (cmd[0] == '.'){
             if (cmd == exitcmd){
                 break;
@@ -23,10 +40,12 @@ void Console::App(){
                 std::cout << "  .version    Show engine version\n";
                 std::cout << "  .status     Show world status\n";
             } else {
-                std::cout << "AppState::UNKNOWN  for unrecognized dot-commands with a hint to try .help\n";
+                std::cout << "AppState::UNKNOWN   try .help for all system commands\n";
             }
         } else {
-            std::cout << "[World command queued: " << cmd<< "]\n";
+            if (parser.parse(cmd)){
+                execute(parser,worldstate);       
+            }
         }
     }
 }
