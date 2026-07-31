@@ -1,4 +1,4 @@
-#include "../include/Console.hpp"
+#include "Console.hpp"
 
 int main(){
     Console app;

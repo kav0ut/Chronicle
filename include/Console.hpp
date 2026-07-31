@@ -1,10 +1,12 @@
 #ifndef CONSOLE_HPP
 #define CONSOLE_HPP
 
-#include "../include/InputBuffer.hpp"
+#include "InputBuffer.hpp"
+#include "Command.hpp"
 
 class Console{
     InputBuffer inp;
+    Command parser;
 public:
     void App();
 };

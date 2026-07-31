@@ -1,5 +1,5 @@
 #include <iostream>
-#include "../include/Console.hpp"
+#include "Console.hpp"
 
 
 void Console::App(){
@@ -8,7 +8,7 @@ void Console::App(){
     while(1) {
         std::cout << "ironhold> ";
         std::string cmd;
-        std::cin >> cmd;
+        std::getline(std::cin,cmd);
         inp.setCmd(cmd);
         if (cmd[0] == '.'){
             if (cmd == exitcmd){
@@ -16,7 +16,7 @@ void Console::App(){
             } else if ( cmd == ".version") {
                 std::cout << "Chronicle v0.1 — Ironhold World Engine\n";
             } else if ( cmd == ".status" ) {
-                std::cout << " World: offline";
+                std::cout << " World: online";
             } else if ( cmd == ".help" ) {
                 std::cout << "  .quit       Shut down the world engine\n";
                 std::cout << "  .help       Show this message\n";

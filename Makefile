@@ -1,5 +1,5 @@
 CXX = g++
-CXXFLAGS = -g
+CXXFLAGS = -g -I ./include/
 
 all: chronicle
 
@@ -14,6 +14,9 @@ Console.o: ./src/Console.cpp
 
 InputBuffer.o: ./src/InputBuffer.cpp
 	$(CXX) $(CXXFLAGS) -c ./src/InputBuffer.cpp
+
+Command.o: ./src/Command.cpp
+	$(CXX) $(CXXFLAGS) -c ./src/Command.cpp
 
 .PHONY: clean
 clean:

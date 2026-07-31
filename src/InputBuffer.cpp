@@ -1,5 +1,5 @@
 #include <string>
-#include "../include/InputBuffer.hpp"
+#include "InputBuffer.hpp"
 
 InputBuffer::InputBuffer(){
     cmd = "";
