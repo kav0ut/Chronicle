@@ -15,3 +15,6 @@ Console.o: ./src/Console.cpp
 InputBuffer.o: ./src/InputBuffer.cpp
 	$(CXX) $(CXXFLAGS) -c ./src/InputBuffer.cpp
 
+.PHONY: clean
+clean:
+	rm -f *.o chronicle
