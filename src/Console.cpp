@@ -7,6 +7,9 @@ void execute(Command& cmd,WorldState& world) {
             std::cout << "ERROR:   ID IS NOT UNIQUE";
             return;
         } 
+        if (world.count>=1400) {
+            std::cout << "Max entites, can't spawn anymore\n";
+        }
         Player p(std::stoi(cmd.cmdWords[2]),cmd.cmdWords[3],cmd.cmdWords[4]);
         world.players.push_back(p);
         world.playerid[std::stoi(cmd.cmdWords[2])] = world.count;
