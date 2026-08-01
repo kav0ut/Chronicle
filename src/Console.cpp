@@ -9,7 +9,8 @@ void execute(Command& cmd,WorldState& world) {
         } 
         Player p(std::stoi(cmd.cmdWords[2]),cmd.cmdWords[3],cmd.cmdWords[4]);
         world.players.push_back(p);
-        world.playerid.insert(std::stoi(cmd.cmdWords[2]));
+        world.playerid[std::stoi(cmd.cmdWords[2])] = world.count;
+        world.count++;
         std::cout << "Spawned.\n";
     } else {
         for (const Player p: world.players) {
@@ -18,6 +19,7 @@ void execute(Command& cmd,WorldState& world) {
         std::cout << world.players.size() << " entities.\n";
     }
 }
+Console::Console(std::string filename):world_state(filename){}
 
 void Console::App(){
     std::string exitcmd = ".quit";
@@ -29,11 +31,12 @@ void Console::App(){
 
         if (cmd[0] == '.'){
             if (cmd == exitcmd){
+                std::cout << "Quitting...\n";
                 break;
             } else if ( cmd == ".version") {
                 std::cout << "Chronicle v0.1 — Ironhold World Engine\n";
             } else if ( cmd == ".status" ) {
-                std::cout << " World: online";
+                std::cout << " World: online — ironhold.world \n";
             } else if ( cmd == ".help" ) {
                 std::cout << "  .quit       Shut down the world engine\n";
                 std::cout << "  .help       Show this message\n";
@@ -44,7 +47,7 @@ void Console::App(){
             }
         } else {
             if (parser.parse(cmd)){
-                execute(parser,worldstate);       
+                execute(parser,world_state);       
             }
         }
     }
