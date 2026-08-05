@@ -25,15 +25,15 @@ bool Command::parse(std::string s){
             } 
 
             if (std::stoi(parsed[2]) <= 0) {
-                std::cout << "ERROR:   Id must be positive\n";
+                std::cout << "Error :   Id must be positive\n";
                 return false;
             } 
             if(parsed[3].length() >32) {
-                std::cout << "ERROR:   username too long(max 32 chars).\n";
+                std::cout << "Error :   username too long(max 32 chars).\n";
                 return false;
             } 
             if(parsed[4].length()>255) {
-                std::cout << "ERROR:   email too long(max 255 chars).\n";
+                std::cout << "Error :   email too long(max 255 chars).\n";
                 return false;
             }
             return true;
