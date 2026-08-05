@@ -4,7 +4,7 @@
 void execute(Command& cmd,WorldState& world) {
     if (cmd.cmdWords[0] == "SPAWN") {
         if (world.playerid.find(std::stoi(cmd.cmdWords[2])) !=  world.playerid.end()){
-            std::cout << "ERROR:   ID IS NOT UNIQUE";
+            std::cout << "ERROR:   ID IS NOT UNIQUE\n";
             return;
         } 
         Player p(std::stoi(cmd.cmdWords[2]),cmd.cmdWords[3],cmd.cmdWords[4]);
