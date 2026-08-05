@@ -20,7 +20,7 @@ bool Command::parse(std::string s){
 
     if (parsed[0] == "SPAWN" && parsed[1] == "PLAYER"){
             if (parsed.size()!=5) {
-                std::cout << "ERROR:   Incorrect no. of arguments\n";
+                std::cout << "Error :   Wrong no. of arguments\n";
                 return false;
             } 
 
@@ -40,7 +40,7 @@ bool Command::parse(std::string s){
         
     } else if (parsed[0] == "LIST" && parsed[1] == "PLAYERS") {
         if (parsed.size()!=2) {
-            std::cout << "ERROR:   Incorrect No. of arguments\n";
+            std::cout << "Error :   Wrong No. of arguments given\n";
             return false;
         }
         return true;
